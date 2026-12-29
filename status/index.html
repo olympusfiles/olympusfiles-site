@@ -61,7 +61,7 @@ async function open(blob) {
   return JSON.parse(new TextDecoder().decode(plain));
 }
 function draw(V) {
-  const late = Date.now() > new Date(V.next_by).getTime() + 60000;
+  const late = Date.now() > Math.max(new Date(V.next_by).getTime(), new Date(V.updated).getTime() + 1200000) + 60000;
   const tone = late ? "bad" : V.tone, color = {work: "--ok", wait: "--wait", bad: "--bad", idle: "--idle"}[tone];
   let h = `<div class="top"><span class="dot" style="background:var(${color})"></span><div class="head">${esc(late ? "Το laptop δεν απαντά" : V.head)}${V.idle_since && !late ? " από τις " + hm(V.idle_since) : ""}</div></div>`;
   h += `<div class="meta">Ενημέρωση ${hm(V.updated)} (${dur(V.updated)}) · Laptop: ${late ? "<b style='color:var(--bad)'>κλειστό ή σε αναστολή</b>" : V.laptop ? "<b style='color:var(--ok)'>ανοιχτό</b>" : "άγνωστο"}</div>`;
